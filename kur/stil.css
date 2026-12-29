@@ -462,7 +462,7 @@ figcaption{margin-top:.7rem;font-size:.95rem;line-height:1.45;color:var(--mur2)}
 }
 @media (max-width:350px){.canli .giris .dgm .ik{display:none}}
 /* bölünmüş ekran gibi çok dar pencere: yalnızca bulunulan durağın adı, tek düğme */
-@media (max-width:318px){.ray a:not([aria-current]) span{opacity:0}.canli .giris .dgm.ci{display:none}.ust .ara{flex:none;width:2.7rem}.marka{font-size:.86rem}.marka small{font-size:.48rem}.marka svg{width:40px}}
+@media (max-width:318px){.ray span{white-space:nowrap}.ray a:not([aria-current]) span{opacity:0}.canli .giris .dgm.ci{display:none}.ust .ara{flex:none;width:2.7rem}.marka{font-size:.86rem}.marka small{font-size:.48rem}.marka svg{width:40px}}
 
 /* Windows yüksek karşıtlık kipi */
 @media (forced-colors:active){
