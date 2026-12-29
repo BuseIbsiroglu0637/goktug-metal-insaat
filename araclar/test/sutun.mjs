@@ -1,0 +1,3 @@
+/* Galeri sütunlarının bittiği yerler: node sutun.mjs */
+import { ac } from './tarayici.mjs'; const t = await ac();
+try { const s = await t.sekme({ en: 1440, boy: 900 }); await s.git('http://localhost:4173/projeler.html', 300); for (const en of [1920, 1440, 1100, 900, 700]) { await s.c('Emulation.setDeviceMetricsOverride', { width: en, height: 900, deviceScaleFactor: 1, mobile: false }); console.log(en, JSON.stringify(await s.deger(`await new Promise(r=>setTimeout(r,120));const k={};for(const l of document.querySelectorAll('.galeri li')){const r=l.getBoundingClientRect(),x=Math.round(r.x);k[x]??=[0,0];k[x][0]++;k[x][1]=Math.round(Math.max(k[x][1],r.bottom+scrollY))}return k`))); } } finally { await t.kapat(); }

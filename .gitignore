@@ -1,0 +1,12 @@
+# üretilen site (yayında "npm run build" ile yeniden kurulur)
+site/
+# çalışma dosyaları ve ham film
+_calisma/
+_oku.html
+film-yedek/
+kaynak/
+kur/indirilen/
+.claude/
+node_modules/
+*.pyc
+__pycache__/

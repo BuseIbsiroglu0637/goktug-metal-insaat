@@ -1,0 +1,12 @@
+{
+  "name": "goktug-metal-insaat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Göktuğ Metal & İnşaat kurumsal web sitesi",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node kur/kur.mjs",
+    "start": "node araclar/sunucu.mjs site 4173"
+  }
+}
