@@ -7,7 +7,14 @@ Site düz HTML, CSS ve JavaScript'ten oluşur. Kurulum için Node.js 22 ya da ü
 ## Metin değiştirmek
 
 Telefon, adres, e-posta, WhatsApp, hizmetler ve yapılan işler tek dosyadadır: `kur/veri.mjs`.
-Dosyayı düzenleyip kaydedin. GitHub'daki `main` dalına giden her değişiklik birkaç dakika içinde yayına çıkar.
+Dosyayı düzenleyip `main` dalına kaydedin, ardından yayınlayın (aşağıya bakın).
+
+## Yayınlamak
+
+Site Render'da `goktug-metal` adlı statik site olarak durur: https://goktug-metal.onrender.com
+
+Değişikliği yayına çıkarmak için Render panelinde siteyi açıp **Manual Deploy > Deploy latest commit** düğmesine basın.
+Bu deponun GitHub hesabı Render'a bağlanırsa `main` dalına giden her değişiklik kendiliğinden yayınlanır.
 
 ## Kendi bilgisayarınızda görmek
 
