@@ -424,7 +424,7 @@ figcaption{margin-top:.7rem;font-size:.95rem;line-height:1.45;color:var(--mur2)}
   .tanit figure img{aspect-ratio:4/3}
   .pano{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto}
   .pano a{height:clamp(14rem,62vw,24rem)}
-  .pano img{width:100%}
+  .pano img{width:100%}.pano a::after{background:linear-gradient(0deg,rgb(8 14 23/.93),rgb(8 14 23/.56) 6.2rem,transparent 10.8rem)}
   .pano .yz span{display:none}
   .surec ol{grid-template-columns:minmax(0,1fr);gap:2.6rem;border:0}
   .surec li{padding-top:0}.surec li::before,.surec li::after{display:none}
