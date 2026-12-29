@@ -1,7 +1,7 @@
-/* Bütün sayfaları farklı genişliklerde denetler: node denetle.mjs [kök adres] */
+/* Bütün sayfaları farklı genişliklerde denetler: node denetle.mjs [kök adres] [genişlikler] */
 import { ac } from './tarayici.mjs';
 const kok = process.argv[2] || 'http://localhost:4173', sayfalar = ['index', 'kurumsal', 'hizmetler', 'projeler', 'iletisim', '404'];
-const HEP = [[320, 640, true], [390, 844, true], [768, 1024, true], [1024, 768, false], [1440, 900, false], [1920, 1080, false]], genis = process.argv[3] ? HEP.filter(g => process.argv[3].split(',').includes(String(g[0]))) : HEP;
+const HEP = [[286, 630, false], [320, 640, true], [390, 844, true], [768, 1024, true], [1024, 768, false], [1440, 900, false], [1920, 1080, false]], genis = process.argv[3] ? process.argv[3].split(',').map(Number).map(en => HEP.find(g => g[0] === en) || [en, 800, en < 700]) : HEP;
 const olc = `
   document.documentElement.style.scrollBehavior='auto';
   [...document.images].forEach(i=>i.loading='eager');
@@ -11,6 +11,10 @@ const olc = `
   const out={};
   out.tasma=document.documentElement.scrollWidth>W?document.documentElement.scrollWidth-W:0;
   out.tasan=out.tasma?[...document.querySelectorAll('body *')].filter(e=>gor(e)&&e.getBoundingClientRect().right>W+1&&!e.closest('.kaydir,.pano,.perde,svg')).slice(0,4).map(ad):[];
+  const bol=new Set(), yazi=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  for(let n;n=yazi.nextNode();){const p=n.parentElement;if(!p||p.closest('script,style,noscript,svg')||!gor(p)||p.getBoundingClientRect().width<3)continue;
+    for(const m of n.data.matchAll(/[^\\s\\u00ad\\u200b-]+/g)){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const k=[...r.getClientRects()].filter(q=>q.width>0);if(k.length>1&&Math.abs(k[0].top-k.at(-1).top)>4)bol.add(m[0])}}
+  out.bolunen=[...bol].slice(0,8);
   out.kirik=[...document.images].filter(i=>gor(i)&&i.getAttribute('src')&&i.complete&&!i.naturalWidth).map(i=>i.currentSrc||i.src);
   out.gec=[...document.images].filter(i=>i.getAttribute('src')&&!i.complete).length;
   out.altsiz=[...document.images].filter(i=>!i.hasAttribute('alt')).length;
@@ -34,7 +38,7 @@ try {
       const k0 = s.kayit.length, i0 = s.istek.length; await s.git(`${kok}/${p}.html`, 250); const o = await s.deger(olc);
       const h = s.kayit.slice(k0).filter(x => !x.includes('lazily')), bozuk = s.istek.slice(i0).filter(x => x.hata && x.hata !== 'net::ERR_ABORTED' || x.durum >= 400);
       const not = [];
-      if (o.tasma) not.push(`TAŞMA ${o.tasma}px ${o.tasan}`); if (o.kirik.length) not.push('KIRIK ' + o.kirik); if (o.gec) not.push('14 sn içinde inmeyen resim ' + o.gec); if (o.altsiz) not.push('alt yok ' + o.altsiz);
+      if (o.tasma) not.push(`TAŞMA ${o.tasma}px ${o.tasan}`); if (o.bolunen.length) not.push('BÖLÜNEN KELİME ' + o.bolunen.join(', ')); if (o.kirik.length) not.push('KIRIK ' + o.kirik); if (o.gec) not.push('14 sn içinde inmeyen resim ' + o.gec); if (o.altsiz) not.push('alt yok ' + o.altsiz);
       if (o.h1 !== 1 || o.atlama) not.push('BAŞLIK ' + o.baslik.join('')); if (o.ciftId.length) not.push('ÇİFT ID ' + o.ciftId); if (o.adsiz.length) not.push('ADSIZ ' + o.adsiz);
       if (o.kucuk.length) not.push('KÜÇÜK HEDEF ' + o.kucuk.slice(0, 6).join(' | ')); if (o.kontrast.length) not.push('KONTRAST ' + JSON.stringify(o.kontrast));
       if (h.length) not.push('KONSOL ' + h.join(' ; ')); if (bozuk.length) not.push('İSTEK ' + JSON.stringify(bozuk.slice(0, 4)));
