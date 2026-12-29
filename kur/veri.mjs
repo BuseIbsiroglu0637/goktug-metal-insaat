@@ -111,7 +111,7 @@ export const turler = [
   ['cati', 'Çatı ve sundurma'], ['konut', 'Konut'], ['merdiven', 'Yangın merdiveni'],
 ];
 
-/* Temsili görseller (stok). uzak: önizlemede kullanılan adres, odak: kırpma merkezi, dik: dikey ekranda istenen kırpma [en, boy, kenar] */
+/* Temsili görseller (stok). Dosyaları kur/gorsel içindedir. uzak: fotoğrafın kaynağı (dosyası yoksa oradan yüklenir), odak: kırpma merkezi, dik: dikey ekranda istenen kırpma [en, boy, kenar] */
 const pv = p => `https://images.pexels.com/videos/${p}`;
 const pf = p => `https://images.pexels.com/photos/${p}`;
 export const gorseller = {

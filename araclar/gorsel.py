@@ -8,7 +8,7 @@ CIK = 'kur/gorsel'; os.makedirs(CIK + '/is', exist_ok=True)
 veri = open('kur/veri.mjs', encoding='utf-8').read()
 kayit = json.load(open('kur/gorsel.json')) if os.path.exists('kur/gorsel.json') else {}
 isler = re.findall(r"^  \['([a-z-]+)', (\d+), (\d+),", veri, re.M)
-stok = re.findall(r"^  '([a-z-]+)':\s*\{.*?odak: '(\d+)% (\d+)%'", veri, re.M)
+stok = re.findall(r"^  '([a-z-]+)':\s*\{(.*)\}", veri, re.M)
 
 def yaz(im, yol, w, kal_w, kal_a):
     h = round(im.height * w / im.width)
@@ -25,21 +25,31 @@ def firma_foto(t):
     for w in ws: yaz(im, 'is/' + ad, w, 80, 62)
     return 'is/' + ad, {'w': ws, 'en': en, 'boy': boy}
 
+def genislikler(ad, im):
+    """Panoda fotoğraf kutusunu hem enine hem boyuna doldurur, bu yüzden genişlik kısa kenara göre seçilir."""
+    if ad.startswith('pano'): e = [round(k * im.width / min(im.size)) for k in (480, 720, 960, 1440)]
+    elif ad.startswith('surec'): e = [480, 800, 1200, 1600]
+    else: e = [640, 1120, 1536, 1920, 2560]
+    return sorted({w for w in e if w <= im.width}) or [im.width]
+
+def kirp(im, en, boy, kenar=None):
+    o = en / boy; w = min(im.width, round(im.height * o)); h = min(im.height, round(w / o))
+    x = {'left': 0, 'right': im.width - w}.get(kenar, (im.width - w) // 2); y = (im.height - h) // 2
+    return im.crop((x, y, x + w, y + h))
+
 def stok_foto(t):
-    ad, ox, oy = t[0], int(t[1]) / 100, int(t[2]) / 100
+    ad, ayar = t
     p = f'kur/indirilen/{ad}.jpg'
     if not os.path.exists(p): return None
     im = ImageOps.exif_transpose(Image.open(p)).convert('RGB')
-    enler = (480, 800, 1200) if ad.startswith('pano') else (640, 1120, 1920, 2560) if ad.startswith(('film', 'buyuk', 'kurumsal', 'cagri')) else (640, 1120, 1600, 2560)
-    ws = sorted({w for w in enler if w <= im.width}) or [im.width]
-    for w in ws: yaz(im, ad, w, 74, 52)
+    ws = genislikler(ad, im)
+    for w in ws: yaz(im, ad, w, 76, 56)
     s = {'w': ws, 'en': im.width, 'boy': im.height}
-    if ad.startswith(('film', 'buyuk', 'kurumsal')):  # telefon için dikey kırpım (9:16), odak noktasına göre
-        o = 9 / 16; w = min(im.width, round(im.height * o)); h = min(im.height, round(w / o))
-        x = round((im.width - w) * ox); y = round((im.height - h) * oy)
-        d = im.crop((x, y, x + w, y + h)); dw = sorted({v for v in (560, 900) if v < d.width} | {min(d.width, 1200)})
-        for v in dw: yaz(d, ad + '-d', v, 72, 50)
-        s['d'] = dw
+    if ad.startswith(('buyuk', 'kurumsal')):  # dikey ekran için kırpım: veri.mjs'teki dik ölçüsü, yoksa ortadan kare
+        m = re.search(r"dik: \[(\d+), (\d+)(?:, '(\w+)')?\]", ayar)
+        d = kirp(im, int(m[1]), int(m[2]), m[3]) if m else kirp(im, 1, 1)
+        s['d'] = sorted({v for v in (600, 900) if v < d.width} | {min(d.width, 1200)})
+        for v in s['d']: yaz(d, ad + '-d', v, 74, 54)
     return ad, s
 
 secim = set(sys.argv[1:])
