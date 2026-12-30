@@ -10,3 +10,20 @@ kur/indirilen/
 node_modules/
 *.pyc
 __pycache__/
+# Python cache
+.mypy_cache/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
