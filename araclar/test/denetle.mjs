@@ -47,3 +47,8 @@ try {
   }));
 } finally { await t.kapat(); }
 console.log('toplam bulgu', sorun);
+
+if (sorun > 0) {
+    process.exitCode = 1;
+}
+

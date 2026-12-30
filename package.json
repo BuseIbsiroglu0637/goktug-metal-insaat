@@ -5,8 +5,12 @@
   "description": "Göktuğ Metal & İnşaat kurumsal web sitesi",
   "type": "module",
   "engines": { "node": ">=22" },
-  "scripts": {
+
+"scripts": {
     "build": "node kur/kur.mjs",
-    "start": "node araclar/sunucu.mjs site 4173"
-  }
+    "start": "node araclar/sunucu.mjs site 4173",
+    "test": "node araclar/test/denetle.mjs",
+    "test:quick": "node araclar/test/denetle.mjs http://localhost:4173 390,1440",
+    "test:visual": "node araclar/test/sayfalar.mjs _calisma/screenshots"
+}
 }

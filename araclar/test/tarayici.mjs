@@ -2,7 +2,26 @@
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os'; import { join, dirname } from 'node:path';
-const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+
+const tarayiciAdaylari = [
+    process.env.BROWSER_PATH,
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+    'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/microsoft-edge',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+].filter(Boolean);
+
+const EDGE = tarayiciAdaylari.find(yol => existsSync(yol));
+
+if (!EDGE) {
+    throw new Error(
+        'Desteklenen tarayıcı bulunamadı. BROWSER_PATH değişkenini tanımlayın.'
+    );
+}
 export const bekle = ms => new Promise(r => setTimeout(r, ms));
 
 export async function ac() {
