@@ -24,9 +24,17 @@ if (!EDGE) {
 }
 export const bekle = ms => new Promise(r => setTimeout(r, ms));
 
+const grafikAyarlari = process.env.CI === 'true'
+    ? [
+        '--use-gl=angle',
+        '--use-angle=swiftshader',
+        '--enable-unsafe-swiftshader'
+    ]
+    : [];
+
 export async function ac() {
   const prof = mkdtempSync(join(process.env.PROFIL_KOK || tmpdir(), 'goktug-test-'));
-  const p = spawn(EDGE, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, '--no-first-run', '--no-default-browser-check',
+  const p = spawn(EDGE, [...grafikAyarlari, '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, '--no-first-run', '--no-default-browser-check',
     '--disable-extensions', '--disable-sync', '--disable-background-networking', '--disable-component-update', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-features=CalculateNativeWinOcclusion,LazyImageLoading', '--mute-audio', '--force-color-profile=srgb', 'about:blank'], { stdio: 'ignore' });
   const dosya = join(prof, 'DevToolsActivePort');
   for (let i = 0; i < 100 && !existsSync(dosya); i++) await bekle(100);
