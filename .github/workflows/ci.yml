@@ -1,0 +1,72 @@
+
+name: Website CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'refactor/**'
+      - 'feat/**'
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  website-test:
+    name: Build and Browser Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check environment
+        run: |
+          node --version
+          npm --version
+          google-chrome --version
+
+      - name: Build website
+        run: npm run build
+
+      - name: Verify build output
+        run: |
+          for page in index kurumsal hizmetler projeler iletisim 404; do
+            test -s "site/$page.html" || exit 1
+          done
+
+      - name: Start local server
+        run: |
+          npm start > server.log 2>&1 &
+          for i in {1..30}; do
+            if curl --fail --silent http://localhost:4173/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat server.log
+          exit 1
+
+      - name: Run browser tests
+        env:
+          BROWSER_PATH: /usr/bin/google-chrome
+        run: npm run test:quick
+
+      - name: Upload server logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-logs
+          path: server.log
