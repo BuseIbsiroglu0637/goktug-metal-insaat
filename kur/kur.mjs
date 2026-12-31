@@ -45,6 +45,7 @@ import { createProjectImages } from './core/media/project-images.mjs';
 import { validateMediaRegistry } from './core/media/validator.mjs';
 import { createUrls } from './core/seo/urls.mjs';
 import { createStructuredData } from './core/seo/structured-data.mjs';
+import { createMetadata } from './core/seo/metadata.mjs';
 
 
 /* ---------- temel dosya işlemleri ---------- */
@@ -187,6 +188,13 @@ const { renderJsonLd } = createStructuredData({
 
 /* ---------- sayfa üretim motoru ---------- */
 
+const { renderMetadata } = createMetadata({
+    firma,
+    adres,
+    temiz,
+    k
+});
+
 function sayfa({
     dosya,
     baslik,
@@ -199,24 +207,12 @@ function sayfa({
     bas = ''
 }) {
 
-    const url = adres
-        ? `${adres}/${temiz(dosya)}`
-        : '';
-
     yaz(dosya, bagla(`<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${k(baslik)}</title>
-<meta name="description" content="${k(aciklama)}">
-<meta name="robots" content="${dizin ? 'max-image-preview:large' : 'noindex'}">
-${url && dizin ? `<link rel="canonical" href="${url}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${adres}/paylas.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n` : ''}<meta property="og:type" content="website">
-<meta property="og:locale" content="tr_TR">
-<meta property="og:site_name" content="${k(firma.ad)}">
-<meta property="og:title" content="${k(baslik)}">
-<meta property="og:description" content="${k(aciklama)}">
-<meta name="theme-color" content="#0b1420">
+${renderMetadata({ dosya, baslik, aciklama, dizin })}
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="ikon-180.png">
