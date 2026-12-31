@@ -8,6 +8,7 @@ import { cizim } from './cizim.mjs';
 import { notFoundPage } from './pages/not-found.mjs';
 import { ik } from './components/icons.mjs';
 import { k, tel } from './core/helpers.mjs';
+import { simgeLogo, tamLogo } from './components/logo.mjs';
 
 const kok = dirname(fileURLToPath(import.meta.url)), cikti = join(kok, '..', 'site');
 const oku = d => readFileSync(join(kok, d), 'utf8');
@@ -30,8 +31,6 @@ const genisFilm = filmDosya('genis'), telefonFilm = filmDosya('telefon'), karele
 if (telefonFilm.some((b, i) => b.readUInt16LE(8) !== kareler[i])) throw new Error('Geniş ve telefon filmlerinin kare sayıları farklı');
 
 /* ---------- küçük parçalar ---------- */
-const simgeLogo = (() => { let n = 0; const ham = oku('logo/simge.svg'); return () => { const e = 'l' + n++; return ham.replace(/(id="|url\(#)s(a|g)/g, `$1${e}$2`).replace('<svg ', '<svg aria-hidden="true" focusable="false" '); }; })();
-const tamLogo = oku('logo/tam.svg').replace('<svg ', `<svg role="img" aria-label="${k(firma.ad)}" `);
 const unvan = k(firma.ad).replace('&amp; ', '&amp;&nbsp;');   /* satır sonunda & tek başına kalmasın */
 /* ---------- görseller ---------- */
 const uzakAdres = (g, w, h, kenar) => g.uzak.includes('images.pexels.com')
