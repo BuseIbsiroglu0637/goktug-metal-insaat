@@ -12,6 +12,8 @@ import { ust } from './components/header.mjs';
 import { alt } from './components/footer.mjs';
 import { contactPage } from './pages/contact.mjs';
 import { projectsPage } from './pages/projects.mjs';
+import { corporatePage } from './pages/corporate.mjs';
+import { servicesPage } from './pages/services.mjs';
 
 const kok = dirname(fileURLToPath(import.meta.url)), cikti = join(kok, '..', 'site');
 const oku = d => readFileSync(join(kok, d), 'utf8');
@@ -33,8 +35,6 @@ const filmDosya = t => [0, 1, 2, 3, 4].map(i => readFileSync(join(kok, 'gorsel',
 const genisFilm = filmDosya('genis'), telefonFilm = filmDosya('telefon'), kareler = genisFilm.map(b => b.readUInt16LE(8)), surumKare = ozet(Buffer.concat([...genisFilm, ...telefonFilm]));
 if (telefonFilm.some((b, i) => b.readUInt16LE(8) !== kareler[i])) throw new Error('Geniş ve telefon filmlerinin kare sayıları farklı');
 
-/* ---------- küçük parçalar ---------- */
-const unvan = k(firma.ad).replace('&amp; ', '&amp;&nbsp;');   /* satır sonunda & tek başına kalmasın */
 /* ---------- görseller ---------- */
 const uzakAdres = (g, w, h, kenar) => g.uzak.includes('images.pexels.com')
   ? `${g.uzak}?auto=compress&amp;cs=tinysrgb${h ? `&amp;fit=crop${kenar ? `&amp;crop=${kenar}` : ''}&amp;h=${h}` : ''}&amp;w=${w}`
@@ -158,40 +158,25 @@ ${pano}</section>
 });
 
 /* ---------- KURUMSAL ---------- */
-const surecBolum = `<section class="surec" aria-labelledby="sr-b"><div class="kap"><h2 id="sr-b">Nasıl çalışıyoruz</h2>
-<ol>${surec.map((s, i) => `<li><div class="kare">${s.gorsel ? gorsel(s.gorsel, { sizes: doldur(s.gorsel, ['92vw', '69vw', 960], ['min(30vw, 428px)', 'min(22.5vw, 321px)']) }) : cizim('makas', 'Çelik depo ölçü çizimi: boy, en ve saçak yüksekliği')}</div><h3>${s.ad}</h3><p>${s.yazi}</p></li>`).join('')}</ol></div></section>`;
-sayfa({
-  dosya: 'kurumsal.html', yol: 'Kurumsal',
-  baslik: `Kurumsal | ${firma.ad}, Kastamonu`,
-  aciklama: "Göktuğ Metal & İnşaat, Kastamonu: çelik yapı imalatı, kaynak ve montaj. Çalışma alanları, iletişim bilgileri ve şantiyelerden fotoğraflar.",
-  govde: `<section class="kapak">${gorsel('kurumsal', { oncelik: true, dikey: true })}<div class="kap">${yolIzi('Kurumsal')}<h1>${unvan} hakkında</h1></div></section>
-<section class="firma"><div class="kap">
-<div class="soz"><p class="iri">İmalat, kaynak ve montajda 20 yılı aşkın tecrübe.</p>
-<p>İskele, rıhtım ve kıyı yapılarının çelik işlerini, çelik ev ve çok katlı yapı karkaslarını, çelik çatıları ve sundurmaları yapıyoruz. Büyük çaplı çelik boruların yerleştirilmesi ve ek kaynağı, yangın merdiveni ve ölçüye göre özel imalat da yaptığımız işler arasında.</p></div>
-<dl class="kunye"><div><dt>Firma</dt><dd>${k(firma.ad)}</dd></div><div><dt>Yer</dt><dd>${firma.adres ? k(firma.adres) : firma.sehir}</dd></div><div><dt>Faaliyet alanı</dt><dd>Çelik yapı imalatı, kaynak ve montaj</dd></div><div><dt>Tecrübe</dt><dd>20 yılı aşkın</dd></div><div><dt>Telefon</dt><dd>${firma.tel.map(t => tel(t)).join('<br>')}</dd></div><div><dt>Instagram</dt><dd><a href="${firma.instagram.url}" rel="noopener">${firma.instagram.yaz}</a></dd></div></dl>
-</div></section>
-${surecBolum}
-${birlesimBolum}
-<section class="alanlar" aria-labelledby="al-b"><div class="kap"><h2 id="al-b">Çalışma alanları</h2>
-<ul>${hizmetler.map(h => `<li><a href="hizmetler.html#${h.id}">${cizim(h.cizim, '', { olcu: false, oran: 1.25 })}<h3>${h.ad}</h3><p>${h.tek}</p></a></li>`).join('')}</ul></div></section>
-<section class="serit" aria-labelledby="sn-b"><div class="kap bas"><h2 id="sn-b">Şantiyelerimizden</h2><p>Bu fotoğrafların hepsi kendi işlerimizden.</p></div>
-<div class="kaydir" tabindex="0" role="group" aria-label="Şantiye fotoğrafları, yana kaydırılır">${['sundurma', 'boru-kaynak', 'giris-sacagi', 'celik-ev', 'makas-montaj', 'iskele', 'boru-yamac'].map(id => `<figure>${isFoto(id, { sizes: doldur('is/' + id, ['min(78vw, 376px)', 'min(94vw, 452px)']) })}<figcaption>${isBul(id).ad}</figcaption></figure>`).join('')}</div>
-<div class="kap"><a class="bag" href="projeler.html">Bütün fotoğraflar${ik('ok')}</a></div></section>`,
-});
+
+sayfa(corporatePage({
+    gorsel,
+    doldur,
+    yolIzi,
+    isFoto,
+    isBul,
+    birlesimBolum
+}));
 
 /* ---------- HİZMETLER ---------- */
-sayfa({
-  dosya: 'hizmetler.html', yol: 'Hizmetler',
-  baslik: `Çelik çatı, çelik ev, sundurma | ${firma.ad}, Kastamonu`,
-  aciklama: `Kastamonu’daki ${firma.ad}: çelik çatı, çelik konstrüksiyon ev, sundurma, yangın merdiveni, boru hattı, iskele ve rıhtım işleri. Her hizmetin ölçüleri çizim üzerinde.`,
-  govde: `<section class="acilis"><div class="kap">${yolIzi('Hizmetler')}<h1>Çelik konstrüksiyon hizmetleri</h1><p class="iri">Kastamonu’da çelik çatı, sundurma, ev karkası, boru hattı ve liman işleri yapıyoruz. Listede olmayan metal ve çelik işleri için de ölçü ya da fotoğraf göndermeniz yeterli.</p>
-<nav class="dizin" aria-label="Hizmet listesi"><ul>${hizmetler.map(h => `<li><a href="#${h.id}">${cizim(h.cizim, '', { olcu: false, oran: 1.25 })}<span>${h.kisa}</span></a></li>`).join('')}</ul></nav></div></section>
-${hizmetler.map((h, i) => `<section class="hz" id="${h.id}" aria-labelledby="${h.id}-b"><div class="gor">${gorsel('buyuk-' + h.id, { dikey: true, sizes: doldur('buyuk-' + h.id, ['100vw', 'clamp(438px, 78vh, 766px)']) })}<div class="kap"><h2 id="${h.id}-b">${h.ad}</h2></div></div>
-<div class="kap ic"><div class="soz"><p class="iri">${h.yazi}</p><h3>Göndereceğiniz ölçüler</h3><ul class="gerek">${h.olculer.map(([, ad, b]) => `<li>${ad}${b ? ` <span>${b}</span>` : ''}</li>`).join('')}</ul>
-<a class="dgm" href="iletisim.html?is=${h.id}#of-b">Ölçü gönderin${ik('ok')}</a></div>
-<figure class="plan">${cizim(h.cizim, `${h.ad} için ölçü çizimi: ${h.olculer.map(o => o[1].toLocaleLowerCase('tr')).join(', ')}`)}</figure>
-<div class="ornek"><h3>Yaptığımız işlerden</h3><div>${h.is.map((id, i) => `<figure>${isFoto(id, { sizes: h.is.length % 2 && !i ? doldur('is/' + id, ['92vw', '55vw', 960], ['min(43vw, 588px)', 'min(26vw, 353px)']) : doldur('is/' + id, ['45vw', '34vw', 960], ['min(21vw, 286px)', 'min(16vw, 215px)']) })}<figcaption>${isBul(id).ad}</figcaption></figure>`).join('')}</div></div></div></section>`).join('\n')}`,
-});
+
+sayfa(servicesPage({
+    yolIzi,
+    gorsel,
+    doldur,
+    isFoto,
+    isBul
+}));
 
 /* ---------- YAPILAN İŞLER ---------- */
 
