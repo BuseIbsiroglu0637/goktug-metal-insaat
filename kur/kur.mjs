@@ -8,7 +8,9 @@ import { cizim } from './cizim.mjs';
 import { notFoundPage } from './pages/not-found.mjs';
 import { ik } from './components/icons.mjs';
 import { k, tel } from './core/helpers.mjs';
-import { simgeLogo, tamLogo } from './components/logo.mjs';
+import { tamLogo } from './components/logo.mjs';
+import { ust } from './components/header.mjs';
+
 
 const kok = dirname(fileURLToPath(import.meta.url)), cikti = join(kok, '..', 'site');
 const oku = d => readFileSync(join(kok, d), 'utf8');
@@ -59,13 +61,6 @@ function isFoto(id, { sizes = '(max-width: 640px) 100vw, 33vw', oncelik = false 
 }
 
 /* ---------- ortak bölümler ---------- */
-const ust = aktif => `<header class="ust"><div class="kap">
-<a class="marka" href="index.html" aria-label="${k(firma.ad)}, ana sayfa">${simgeLogo()}<span aria-hidden="true">GÖKTUĞ<small>METAL &amp; İNŞAAT</small></span></a>
-<button class="menu-ac" type="button" aria-expanded="false" aria-controls="menu"><span class="yz">Menü</span><i aria-hidden="true"></i></button>
-<nav id="menu" aria-label="Ana menü"><ul>${menu.map(([h, a]) => `<li><a href="${h}"${h === aktif ? ' aria-current="page"' : ''}>${a}</a></li>`).join('')}</ul><p class="menu-tel"><span>Telefonla arayın</span>${firma.tel.map(t => tel(t)).join('')}</p></nav>
-<a class="dgm ara" href="tel:${firma.tel[0].no}" aria-label="Telefonla arayın: ${firma.tel[0].yaz}">${ik('telefon')}<span>${firma.tel[0].yaz}</span></a>
-</div></header>`;
-
 const cagri = (baslik = 'Sıradaki yapı sizinki olsun') => `<section class="cagri" aria-labelledby="cagri-b">${gorsel('film-sundurma', { alt: '', sizes: doldur('film-sundurma', ['100vw', '700px']), dikey: true })}<div class="kap">
 <h2 id="cagri-b">${baslik}</h2>
 <p>Yapının yeri, yaklaşık ölçüsü ve varsa bir fotoğraf ya da çizim, ilk değerlendirme için yeterlidir.</p>
