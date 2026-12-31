@@ -43,6 +43,7 @@ import { createResponsive } from './core/media/responsive.mjs';
 import { createMediaRenderer } from './core/media/renderer.mjs';
 import { createProjectImages } from './core/media/project-images.mjs';
 import { validateMediaRegistry } from './core/media/validator.mjs';
+import { createUrls } from './core/seo/urls.mjs';
 
 
 /* ---------- temel dosya işlemleri ---------- */
@@ -72,29 +73,7 @@ Uzantı barındırmaya uyar.
 404 sayfası her derinlikte çalışsın diye kök yol kullanır.
 */
 
-const adres = hamAdres.trim().replace(/\/+$/, '');
-
-const temiz = d =>
-    d === 'index.html'
-        ? ''
-        : d.replace(/\.html$/, uzanti);
-
-const bagla = (s, dosya) => {
-
-    if (!adres) return s;
-
-    s = s.replace(
-        /href="([a-z]+\.html)(?=["?#])/g,
-        (_, d) => `href="${temiz(d) || './'}`
-    );
-
-    return dosya !== '404.html'
-        ? s
-        : s.replace(
-            /(href|src)="(?!https?:|tel:|sms:|mailto:|#)(?:\.\/)?/g,
-            `$1="${new URL(adres + '/').pathname}`
-        );
-};
+const { adres, temiz, bagla } = createUrls(hamAdres, uzanti);
 
 const ozet = s =>
     createHash('sha256')
