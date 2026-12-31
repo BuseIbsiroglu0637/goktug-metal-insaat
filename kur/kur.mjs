@@ -16,6 +16,7 @@ import { corporatePage } from './pages/corporate.mjs';
 import { servicesPage } from './pages/services.mjs';
 import { homePage } from './pages/home.mjs';
 import { hero } from './components/home/hero.mjs';
+import { serviceCards } from './components/home/service-cards.mjs';
 
 const kok = dirname(fileURLToPath(import.meta.url)), cikti = join(kok, '..', 'site');
 const oku = d => readFileSync(join(kok, d), 'utf8');
@@ -127,7 +128,11 @@ const { filmBas, filmGovde } = hero({
     gorsel,
     film
 });
-const pano = `<div class="pano">${hizmetler.map(h => `<a href="hizmetler.html#${h.id}">${gorsel('pano-' + h.id, { sizes: doldur('pano-' + h.id, ['42vw', 'min(50vw, 310px)', 760], ['50vw', '384px', 960], ['max(688px, 37.5vw)', 'clamp(480px, 74vh, 688px)']), alt: '' })}<span class="yz"><strong>${h.kisa}</strong>${ik('ok')}<span>${h.tek.replace(/\S+$/, s => `<b>${s}${ik('ok')}</b>`)}</span></span></a>`).join('')}</div>`;
+const pano = serviceCards({
+    hizmetler,
+    gorsel,
+    doldur
+});
 const birlesimBolum = `<section class="dugum" aria-labelledby="dugum-b">
 <div class="kap"><div class="soz"><h2 id="dugum-b">Bulonlu kolon ve kiriş birleşimi</h2>
 <p>Kiriş, alın levhasıyla kolona bulonlanır. Levha kalınlığı, bulon çapı ve kaynak boyu projedeki hesaba göre belirlenir.</p></div>
