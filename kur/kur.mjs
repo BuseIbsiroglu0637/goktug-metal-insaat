@@ -46,6 +46,7 @@ import { validateMediaRegistry } from './core/media/validator.mjs';
 import { createUrls } from './core/seo/urls.mjs';
 import { createStructuredData } from './core/seo/structured-data.mjs';
 import { createMetadata } from './core/seo/metadata.mjs';
+import { createSitemap } from './core/seo/sitemap.mjs';
 
 
 /* ---------- temel dosya işlemleri ---------- */
@@ -383,13 +384,16 @@ yaz(
 
 /* ---------- sitemap.xml ---------- */
 
-if (adres) {
+const { renderSitemap } = createSitemap({
+    adres,
+    temiz,
+    menu
+});
 
-    yaz(
-        'sitemap.xml',
+const sitemapXml = renderSitemap();
 
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['index.html', ...menu.map(m => m[0])].map(u => `<url><loc>${adres}/${temiz(u)}</loc></url>`).join('\n')}\n</urlset>\n`
-    );
+if (sitemapXml !== null) {
+    yaz('sitemap.xml', sitemapXml);
 }
 
 
