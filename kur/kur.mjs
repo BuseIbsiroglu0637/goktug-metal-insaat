@@ -47,6 +47,7 @@ import { createUrls } from './core/seo/urls.mjs';
 import { createStructuredData } from './core/seo/structured-data.mjs';
 import { createMetadata } from './core/seo/metadata.mjs';
 import { createSitemap } from './core/seo/sitemap.mjs';
+import { createRobots } from './core/seo/robots.mjs';
 
 
 /* ---------- temel dosya işlemleri ---------- */
@@ -376,10 +377,11 @@ yaz(
 
 /* ---------- robots.txt ---------- */
 
-yaz(
-    'robots.txt',
-    `User-agent: *\nAllow: /\n${adres ? `Sitemap: ${adres}/sitemap.xml\n` : ''}`
-);
+const { renderRobots } = createRobots({
+    adres
+});
+
+yaz('robots.txt', renderRobots());
 
 
 /* ---------- sitemap.xml ---------- */
