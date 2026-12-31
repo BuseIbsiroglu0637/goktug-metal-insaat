@@ -11,6 +11,7 @@ import { k, tel } from './core/helpers.mjs';
 import { ust } from './components/header.mjs';
 import { alt } from './components/footer.mjs';
 import { contactPage } from './pages/contact.mjs';
+import { projectsPage } from './pages/projects.mjs';
 
 const kok = dirname(fileURLToPath(import.meta.url)), cikti = join(kok, '..', 'site');
 const oku = d => readFileSync(join(kok, d), 'utf8');
@@ -193,18 +194,11 @@ ${hizmetler.map((h, i) => `<section class="hz" id="${h.id}" aria-labelledby="${h
 });
 
 /* ---------- YAPILAN İŞLER ---------- */
-sayfa({
-  dosya: 'projeler.html', yol: 'Yapılan işler',
-  baslik: `Yapılan işler, şantiye fotoğrafları | ${firma.ad}`,
-  aciklama: 'Deniz üstünde kazık kaynağı, çelik ev karkası, makas montajı, boru hattı ve yangın merdiveni: Göktuğ Metal & İnşaat şantiyelerinden gerçek fotoğraflar.',
-  govde: `<section class="acilis sade"><div class="kap">${yolIzi('Yapılan işler')}<h1>Yapılan işler</h1><p class="iri">Kendi şantiyelerimizden fotoğraflar. Yenilerini <a href="${firma.instagram.url}" rel="noopener">Instagram hesabımızda</a> paylaşıyoruz.</p>
-<div class="suz" role="group" aria-label="İş türüne göre göster" hidden>${turler.map(([id, ad], i) => `<button type="button" data-tur="${id}" aria-pressed="${!i}">${ad}</button>`).join('')}</div>
-<p class="gizli" role="status" data-durum></p></div></section>
-<section class="galeri" aria-label="Fotoğraflar"><div class="kap"><ul>${isler.map((x, i) => `<li data-tur="${x.tur}"><figure><a href="img/is/${x.id}-${yerel['is/' + x.id]?.w.at(-1)}.webp" data-buyut data-en="${x.en}" data-boy="${x.boy}">${isFoto(x.id, { sizes: '(max-width: 640px) 90vw, (max-width: 960px) 45vw, min(30vw, 432px)', oncelik: !i })}</a><figcaption>${x.ad}</figcaption></figure></li>`).join('')}</ul></div></section>
-<dialog class="isik" aria-label="Fotoğraf"><figure><img alt=""><figcaption aria-live="polite"></figcaption></figure><button type="button" class="kapat" aria-label="Kapat">${ik('kapat')}</button><button type="button" class="geri" aria-label="Önceki fotoğraf">${ik('geri')}</button><button type="button" class="ileri" aria-label="Sonraki fotoğraf">${ik('ileri')}</button></dialog>`,
-});
+
+sayfa(projectsPage(yolIzi, isFoto, yerel));
 
 /* ---------- İLETİŞİM ---------- */
+
 sayfa(contactPage(yolIzi));
 
 /* ---------- 404 ---------- */
