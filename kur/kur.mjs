@@ -44,6 +44,7 @@ import { createMediaRenderer } from './core/media/renderer.mjs';
 import { createProjectImages } from './core/media/project-images.mjs';
 import { validateMediaRegistry } from './core/media/validator.mjs';
 import { createUrls } from './core/seo/urls.mjs';
+import { createStructuredData } from './core/seo/structured-data.mjs';
 
 
 /* ---------- temel dosya işlemleri ---------- */
@@ -176,62 +177,12 @@ const cagri = createCta({
 
 /* ---------- işletme yapılandırılmış verisi ---------- */
 
-const isletme = {
-    '@type': 'HomeAndConstructionBusiness',
-
-    '@id': (adres || '') + '/#firma',
-
-    name: firma.ad,
-
-    description:
-        'Liman, konut, çatı ve sundurma için çelik yapı imalatı, kaynak ve montaj.',
-
-    telephone: firma.tel.map(t => t.no),
-
-    address: {
-        '@type': 'PostalAddress',
-
-        addressLocality: firma.sehir,
-        addressRegion: firma.sehir,
-        addressCountry: 'TR',
-
-        ...(firma.adres
-            ? { streetAddress: firma.adres }
-            : {})
-    },
-
-    sameAs: [
-        firma.instagram.url
-    ],
-
-    ...(firma.eposta
-        ? { email: firma.eposta }
-        : {}),
-
-    ...(adres
-        ? {
-            url: adres + '/',
-            logo: adres + '/ikon-512.png',
-            image: adres + '/paylas.jpg'
-        }
-        : {}),
-
-    hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-
-        name: 'Hizmetler',
-
-        itemListElement: hizmetler.map(h => ({
-            '@type': 'Offer',
-
-            itemOffered: {
-                '@type': 'Service',
-                name: h.ad,
-                description: h.yazi
-            }
-        }))
-    }
-};
+const { renderJsonLd } = createStructuredData({
+    firma,
+    hizmetler,
+    adres,
+    temiz
+});
 
 
 /* ---------- sayfa üretim motoru ---------- */
@@ -251,38 +202,6 @@ function sayfa({
     const url = adres
         ? `${adres}/${temiz(dosya)}`
         : '';
-
-    const graf = [isletme];
-
-    if (adres && dosya === 'index.html') {
-        graf.push({
-            '@type': 'WebSite',
-            '@id': adres + '/#site',
-            name: firma.ad,
-            url: adres + '/'
-        });
-    }
-
-    if (yol) {
-        graf.push({
-            '@type': 'BreadcrumbList',
-
-            itemListElement: [
-                ['index.html', 'Ana sayfa'],
-                [dosya, yol]
-            ].map(([h, a], i) => ({
-                '@type': 'ListItem',
-
-                position: i + 1,
-
-                name: a,
-
-                ...(adres
-                    ? { item: `${adres}/${temiz(h)}` }
-                    : {})
-            }))
-        });
-    }
 
     yaz(dosya, bagla(`<!doctype html>
 <html lang="tr">
@@ -304,7 +223,7 @@ ${url && dizin ? `<link rel="canonical" href="${url}">\n<meta property="og:url" 
 <link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="font/archivo-ek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil.css?v=${surumCss}">
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graf }).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${renderJsonLd(dosya, yol)}</script>
 <script src="site.js?v=${surumJs}" type="module"></script>${bas}
 </head>
 <body${sinif ? ` class="${sinif}"` : ''}>
