@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { firma, menu, film, hizmetler, surec, isler, turler, gorseller, adres as hamAdres, uzanti } from './veri.mjs';
 import { cizim } from './cizim.mjs';
+import { notFoundPage } from './pages/not-found.mjs';
 
 const kok = dirname(fileURLToPath(import.meta.url)), cikti = join(kok, '..', 'site');
 const oku = d => readFileSync(join(kok, d), 'utf8');
@@ -249,10 +250,8 @@ sayfa({
 });
 
 /* ---------- 404 ---------- */
-sayfa({
-  dosya: '404.html', baslik: `Sayfa bulunamadı | ${firma.ad}`, aciklama: 'Aradığınız sayfa bulunamadı.', dizin: false, son: '',
-  govde: `<section class="acilis yok"><div class="kap"><h1>Sayfa bulunamadı</h1><p class="iri">Adres değişmiş ya da yanlış yazılmış olabilir.</p><div class="dugmeler"><a class="dgm" href="index.html">Ana sayfaya dönün${ik('ok')}</a><a class="dgm ci" href="hizmetler.html">Hizmetler</a></div>${cizim('makas', '', { olcu: false })}</div></section>`,
-});
+
+sayfa(notFoundPage(ik));
 
 /* ---------- dosyalar ---------- */
 yaz('stil.css', css); yaz('site.js', js); yaz('film.js', filmJs);
