@@ -17,6 +17,7 @@ import { servicesPage } from './pages/services.mjs';
 import { homePage } from './pages/home.mjs';
 import { hero } from './components/home/hero.mjs';
 import { serviceCards } from './components/home/service-cards.mjs';
+import { createCta } from './components/cta.mjs';
 
 const kok = dirname(fileURLToPath(import.meta.url)), cikti = join(kok, '..', 'site');
 const oku = d => readFileSync(join(kok, d), 'utf8');
@@ -65,12 +66,11 @@ function isFoto(id, { sizes = '(max-width: 640px) 100vw, 33vw', oncelik = false 
 }
 
 /* ---------- ortak bölümler ---------- */
-const cagri = (baslik = 'Sıradaki yapı sizinki olsun') => `<section class="cagri" aria-labelledby="cagri-b">${gorsel('film-sundurma', { alt: '', sizes: doldur('film-sundurma', ['100vw', '700px']), dikey: true })}<div class="kap">
-<h2 id="cagri-b">${baslik}</h2>
-<p>Yapının yeri, yaklaşık ölçüsü ve varsa bir fotoğraf ya da çizim, ilk değerlendirme için yeterlidir.</p>
-<div class="dugmeler"><a class="dgm" href="iletisim.html">İşinizi anlatın${ik('ok')}</a><span class="teller">${firma.tel.map(t => tel(t)).join('')}</span></div>
-</div></section>`;
-
+const cagri = createCta({
+    gorsel,
+    doldur,
+    tel
+});
 const isletme = {
   '@type': 'HomeAndConstructionBusiness', '@id': (adres || '') + '/#firma', name: firma.ad,
   description: 'Liman, konut, çatı ve sundurma için çelik yapı imalatı, kaynak ve montaj.',
