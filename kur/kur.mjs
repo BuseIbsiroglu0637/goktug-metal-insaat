@@ -7,11 +7,11 @@ import { firma, menu, film, hizmetler, surec, isler, turler, gorseller, adres as
 import { cizim } from './cizim.mjs';
 import { notFoundPage } from './pages/not-found.mjs';
 import { ik } from './components/icons.mjs';
+import { k, tel } from './core/helpers.mjs';
 
 const kok = dirname(fileURLToPath(import.meta.url)), cikti = join(kok, '..', 'site');
 const oku = d => readFileSync(join(kok, d), 'utf8');
 const yaz = (d, s) => { const y = join(cikti, d); mkdirSync(dirname(y), { recursive: true }); writeFileSync(y, s); };
-const k = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 /* Yayın adresi belliyse: ana sayfa bağlantısı ./ olur, uzantı barındırmaya uyar, 404 sayfası her derinlikte çalışsın diye kök yol kullanır. */
 const adres = hamAdres.trim().replace(/\/+$/, ''), temiz = d => d === 'index.html' ? '' : d.replace(/\.html$/, uzanti);
 const bagla = (s, dosya) => {
@@ -33,8 +33,6 @@ if (telefonFilm.some((b, i) => b.readUInt16LE(8) !== kareler[i])) throw new Erro
 const simgeLogo = (() => { let n = 0; const ham = oku('logo/simge.svg'); return () => { const e = 'l' + n++; return ham.replace(/(id="|url\(#)s(a|g)/g, `$1${e}$2`).replace('<svg ', '<svg aria-hidden="true" focusable="false" '); }; })();
 const tamLogo = oku('logo/tam.svg').replace('<svg ', `<svg role="img" aria-label="${k(firma.ad)}" `);
 const unvan = k(firma.ad).replace('&amp; ', '&amp;&nbsp;');   /* satır sonunda & tek başına kalmasın */
-const tel = (t, sinif = '') => `<a${sinif ? ` class="${sinif}"` : ''} href="tel:${t.no}">${t.yaz}</a>`;
-
 /* ---------- görseller ---------- */
 const uzakAdres = (g, w, h, kenar) => g.uzak.includes('images.pexels.com')
   ? `${g.uzak}?auto=compress&amp;cs=tinysrgb${h ? `&amp;fit=crop${kenar ? `&amp;crop=${kenar}` : ''}&amp;h=${h}` : ''}&amp;w=${w}`
